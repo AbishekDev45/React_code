@@ -1,0 +1,199 @@
+
+ QUESTION 1: Electricity Bill Estimation
+An electricity board wants to calculate the monthly electricity bill for a customer.
+Charges are as follows:
+First 100 units: Rs. 1.5 per unit
+
+
+Next 200 units: Rs. 2.5 per unit
+
+
+Above 300 units: Rs. 4 per unit
+
+
+Take input as:
+Customer Name
+
+
+Previous month reading
+
+
+Current month reading
+
+
+If the current reading is less than previous reading, display Invalid meter reading.
+Calculate and display the total electricity bill.
+Example Input:
+Ramesh
+1200
+1450
+
+Example Output:
+Total Electricity Bill : 625 INR
+
+Note: Follow the input and output format exactly.
+
+ QUESTION 2: Student Scholarship Eligibility Calculator
+A university wants to check scholarship eligibility.
+Scholarship rules:
+Attendance ≥ 75%
+
+
+Marks ≥ 80
+
+Family income ≤ 300000
+
+
+Take input as:
+Student Name
+
+
+Attendance percentage
+
+
+Marks obtained
+
+
+Annual family income
+
+
+If attendance is below 75%, skip remaining checks and print Not Eligible due to low attendance.
+Display:
+Eligible / Not Eligible
+
+
+Reason
+
+
+Example Input:
+Anitha
+82
+78
+250000
+
+Example Output:
+Not Eligible: Marks below required threshold
+
+
+ QUESTION 3: Toll Gate Charge System
+A toll gate charges vehicles based on type:
+Vehicle Type
+Charge
+Bike
+Rs. 50
+Car
+Rs. 100
+Bus
+Rs. 200
+Truck
+Rs. 300
+
+Take input as:
+Vehicle Type
+
+
+Number of times crossed toll
+
+
+If vehicle type is invalid, display Invalid Vehicle Type.
+Calculate and display total toll amount.
+Example Input:
+Car
+5
+
+Example Output:
+Total Toll Amount : 500 INR
+
+
+ QUESTION 4: Employee Bonus Calculation
+An organization provides bonus based on experience:
+Experience < 2 years → No Bonus
+
+
+Experience 2–5 years → 10% of salary
+
+
+Experience > 5 years → 20% of salary
+
+
+Take input as:
+Employee Name
+
+
+Monthly Salary
+
+
+Years of Experience
+
+
+Calculate and display:
+Bonus amount
+
+
+Total salary after bonus
+
+
+Example Input:
+Suresh
+30000
+6
+
+Example Output:
+Bonus Amount : 6000
+Total Salary : 36000
+QUESTION 5: Hotel Room Booking Cost Estimation
+A hotel charges:
+Standard Room: Rs. 1500 per day
+
+
+Deluxe Room: Rs. 2500 per day
+
+
+Suite Room: Rs. 4000 per day
+
+
+Take input as:
+Room Type
+
+
+Number of days stayed
+
+
+If the number of days is zero or negative, print Invalid Stay Duration.
+Calculate and display the total booking cost.
+Example Input:
+Deluxe
+3
+
+Example Output:
+Total Booking Cost : 7500 INR
+
+
+
+ QUESTION 6: Water Tank Consumption Cost
+A municipality wants to calculate water usage charges.
+Charges:
+First 1000 liters → Rs. 2 per liter
+
+
+Next 2000 liters → Rs. 3 per liter
+
+
+Above 3000 liters → Rs. 5 per liter
+
+
+Take input as:
+Previous meter reading (in liters)
+
+
+Current meter reading (in liters)
+
+
+If current reading < previous reading, display Invalid Input.
+Calculate and display the total water charge.
+Example Input:
+2500
+4800
+
+Example Output:
+Total Water Charge : 9600 INR

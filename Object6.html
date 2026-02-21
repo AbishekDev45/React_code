@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Filter</title>
+  <!-- Bootstrap CSS CDN -->
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+  <style>
+      h2{
+        color:green;
+      }
+      #style1
+      {
+        color:brown;
+      }
+      .mystyle
+      {
+        color:blueviolet
+      }
+  </style>
+</head>
+<body class="container py-4">
+
+  <h2 class="mb-4">🛒 Product Filter by Category</h2>
+
+  <!-- Filter Section -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <label for="category" class="form-label">Select Category:</label>
+      <select id="category" class="form-select" onchange="filterProducts()">
+        <option value="All">All</option> <!-- New Option -->
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Footwear">Footwear</option>
+      </select>
+    </div>
+    <div class="col-md-2 align-self-end">
+      <button class="btn btn-primary w-100" onclick="filterProducts()">Filter</button>
+    </div>
+  </div>
+
+  <!-- Filtered Products Table -->
+  <h4>Filtered Products:</h4>
+  <table class="table table-bordered table-striped" id="productTable">
+    <thead class="table-dark">
+      <tr>
+        <th id="style1">ID</th><th>Name</th><th>Category</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h5>Product Keys: <span id="keysOutput" class="text-success"></span></h5>
+
+  <!-- Add Product Form -->
+  <hr>
+  <h4 class="mt-5">➕ Add New Product</h4>
+  <div class="row g-3 mt-2">
+    <div class="col-md-2">
+      <input type="number" id="newId" class="form-control" placeholder="ID">
+    </div>
+    <div class="col-md-4">
+      <input type="text" id="newName" class="form-control" placeholder="Product Name">
+    </div>
+    <div class="col-md-4">
+      <select id="newCategory" class="form-select">
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Footwear">Footwear</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-success w-100" onclick="addProduct()">Add</button>
+    </div>
+  </div>
+
+  <!-- JavaScript Section -->
+  <script>
+    let products = [
+      { id: 1, name: "Phone", category: "Electronics" },
+      { id: 2, name: "T-shirt", category: "Clothing" },
+      { id: 3, name: "Laptop", category: "Electronics" },
+      { id: 4, name: "Shoes", category: "Footwear" }
+    ];
+
+    function filterProducts() {
+      const category = document.getElementById("category").value;
+      const filtered = (category === "All") ? products : products.filter(p => p.category === category);
+
+      const tbody = document.querySelector("#productTable tbody");
+     tbody.innerHTML = "";
+
+      filtered.forEach(product => {
+        const row = `<tr >
+                      <td>${product.id}</td>
+                      <td>${product.name}</td>
+                      <td>${product.category}</td>
+                    </tr>`;
+           tbody.innerHTML += row;
+      });
+
+      if (filtered.length > 0) {
+        document.getElementById("keysOutput").innerText = Object.keys(filtered[0]).join(", ");
+      } else {
+        document.getElementById("keysOutput").innerText = "No data";
+      }
+    }
+
+    function addProduct() {
+      const id = parseInt(document.getElementById("newId").value);
+      const name = document.getElementById("newName").value.trim();
+      const category = document.getElementById("newCategory").value;
+
+      if (!id || !name) {
+        alert("Please enter valid ID and Name.");
+        return;
+      }
+
+      products.push({ id, name, category });
+
+      document.getElementById("newId").value = "";
+      document.getElementById("newName").value = "";
+      document.getElementById("newCategory").value = "Electronics";
+
+      filterProducts(); // Refresh table
+    }
+
+    // Show all products on initial load
+    window.onload = filterProducts;
+  </script>
+
+</body>
+</html>

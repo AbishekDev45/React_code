@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        const employees = {
+                emp1: { name: "Alice", salary: 30000 },
+                emp2: { name: "Bob", salary: 50000 },
+                emp3: { name: "Charlie", salary: 40000 }
+         };
+          const empArr=Object.keys(employees);      
+ console.log(empArr);
+// console.log(empArr);
+          empArr.forEach( obj1 =>{
+                Object.entries(employees[obj1]).forEach(([k,v])=>{
+                    console.log(k+":"+v);
+                })
+          })
+
+         const user = { name: "John", age: 30, job: "developer" };
+         const userArr= Object.entries(user);
+         console.log(userArr);
+        // const key=Object.keys(user);
+        //  const data=Object.values(user);
+        //  key.forEach((v) => console.log(v))
+        // console.log("-------------------------------------");
+        // data.forEach((v) => console.log(v))
+        // console.log("-------------------------------------");
+
+        // userArr.forEach(([k,v]) => {
+        //         console.log(v);
+        //     });
+
+        // const arr=[12,34,45,67,78,879]
+        // arr.forEach((v)=>console.log(v))
+
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

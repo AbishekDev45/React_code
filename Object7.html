@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Marklist</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+
+  <h2 class="mb-4">🎓 Student Marklist Filter by Grade</h2>
+
+  <!-- Filter Section -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <label for="grade" class="form-label">Select Grade:</label>
+      <select id="grade" class="form-select" onchange="filterStudents()">
+        <option value="All">All</option>
+        <option value="A">Grade A (>=90)</option>
+        <option value="B">Grade B (>=75)</option>
+        <option value="C">Grade C (>=60)</option>
+      </select>
+    </div>
+    <div class="col-md-2 align-self-end">
+      <button class="btn btn-primary w-100" onclick="filterStudents()">Filter</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <h4>Student List (Sorted by Total Marks Ascending):</h4>
+  <table class="table table-bordered table-striped" id="studentTable">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th><th>Name</th><th>Math</th><th>Science</th><th>English</th><th>Average</th><th>Grade</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h5>Student Keys: <span id="keysOutput" class="text-success"></span></h5>
+
+  <!-- Add Student Form -->
+  <hr>
+  <h4 class="mt-5">➕ Add New Student</h4>
+  <div class="row g-3 mt-2">
+    <div class="col-md-2">
+      <input type="number" id="newId" class="form-control" placeholder="ID">
+    </div>
+    <div class="col-md-3">
+      <input type="text" id="newName" class="form-control" placeholder="Name">
+    </div>
+    <div class="col-md-2">
+      <input type="number" id="math" class="form-control" placeholder="Math">
+    </div>
+    <div class="col-md-2">
+      <input type="number" id="science" class="form-control" placeholder="Science">
+    </div>
+    <div class="col-md-2">
+      <input type="number" id="english" class="form-control" placeholder="English">
+    </div>
+    <div class="col-md-1">
+      <button class="btn btn-success w-100" onclick="addStudent()">Add</button>
+    </div>
+  </div>
+
+  <script>
+    let students = [
+      { id: 1, name: "Arun", math: 95, science: 92, english: 89 },
+      { id: 2, name: "Banu", math: 76, science: 82, english: 79 },
+      { id: 3, name: "Cathy", math: 58, science: 61, english: 65 },
+      { id: 4, name: "David", math: 84, science: 78, english: 80 }
+    ];
+
+    function calculateAverage(s) {
+      return ((s.math + s.science + s.english) / 3).toFixed(2);
+    }
+
+    function getGrade(avg) {
+      if (avg >= 90) return 'A';
+      if (avg >= 75) return 'B';
+      if (avg >= 60) return 'C';
+      return 'D';
+    }
+
+    function filterStudents() {
+      const grade = document.getElementById("grade").value;
+      const tbody = document.querySelector("#studentTable tbody");
+      tbody.innerHTML = "";
+
+      let filtered=students
+      console.log(filtered)
+
+  filtered.sort((a, b) => {       
+        const totalA = a.math + a.science + a.english;
+        const totalB = b.math + b.science + b.english;
+        return  totalB -totalA ;
+      });
+
+      filtered = students.filter(s => {
+        const avg = parseFloat(calculateAverage(s));
+        const studentGrade = getGrade(avg);
+        return grade === "All" || studentGrade === grade;
+      });
+
+      // Sort by total marks (ascending)
+    
+      filtered.forEach(s => {
+        const avg = calculateAverage(s);
+        const studentGrade = getGrade(avg);
+        const row = `<tr>
+                      <td>${s.id}</td>
+                      <td>${s.name}</td>
+                      <td>${s.math}</td>
+                      <td>${s.science}</td>
+                      <td>${s.english}</td>
+                      <td>${avg}</td>
+                      <td>${studentGrade}</td>
+                    </tr>`;
+        tbody.innerHTML += row;
+      });
+
+      if (filtered.length > 0) {
+        document.getElementById("keysOutput").innerText = Object.keys(filtered[0]).join(", ");
+      } else {
+        document.getElementById("keysOutput").innerText = "No data";
+      }
+    }
+
+    function addStudent() {
+      const id = parseInt(document.getElementById("newId").value);
+      const name = document.getElementById("newName").value.trim();
+      const math = parseInt(document.getElementById("math").value);
+      const science = parseInt(document.getElementById("science").value);
+      const english = parseInt(document.getElementById("english").value);
+
+      if (!id || !name || isNaN(math) || isNaN(science) || isNaN(english)) {
+        alert("Please fill all fields correctly.");
+        return;
+      }
+
+      students.push({ id, name, math, science, english });
+
+      // Clear inputs
+      document.getElementById("newId").value = "";
+      document.getElementById("newName").value = "";
+      document.getElementById("math").value = "";
+      document.getElementById("science").value = "";
+      document.getElementById("english").value = "";
+
+      filterStudents(); // Refresh list
+    }
+
+    window.onload = filterStudents;
+  </script>
+
+</body>
+</html>

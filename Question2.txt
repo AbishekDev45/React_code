@@ -1,0 +1,48 @@
+ATM Withdrawal System (ASYNC / AWAIT)
+ Problem:
+Steps:
+Check Balance
+
+
+Withdraw Amount
+
+
+Show Remaining Balance
+
+
+Reject if withdrawal > balance
+
+TASK — Internet Data Usage Calculator (LOGIC + PROMISE)
+ Problem:
+Charges:
+First 1GB → Rs. 10
+
+
+Next 2GB → Rs. 20 per GB
+
+
+Above 3GB → Rs. 50 per GB
+
+
+Reject if dataUsed = 0 or negative
+
+TASK — Office Salary Calculator (REAL INTERVIEW LEVEL)
+ Problem:
+Input:
+Basic Salary
+
+
+HRA = 20% of Basic
+
+
+DA = 10% of Basic
+
+
+Tax = 5% if salary > 50,000
+
+
+Calculate Net Salary
+Use Promise and reject if salary <= 0
+
+
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Room Booking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+
+  <h2 class="mb-4"> Hotel Room Booking Cost Estimation</h2>
+
+  <hr>
+  <h4 class="mt-5">➕ Add New Booking</h4>
+  <div class="row g-3 mt-2">
+    <div class="col-md-2">
+     
+         <input type="text" id="name" class="form-control" placeholder="CustomerName">
+    </div>
+    <div class="col-md-3">
+      <select id="roomtype" class="form-select" >        
+        <option value="Standard">Standard Room</option>
+        <option value="Deluxe">Deluxe Room</option>
+        <option value="Suite">Suite Room</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <input type="number" id="days" class="form-control" placeholder="Days">
+    </div>
+    <div class="col-md-2">
+      <input type="text" id="cost" class="form-control" placeholder="TotalCost">
+    </div> 
+    <div class="col-md-1">
+      <button class="btn btn-success w-100" onclick="addRoom()">Add</button>
+    </div>
+  </div>
+    <h4 class="mt-5" id="result"></h4>
+   <script>
+    function addRoom()
+    {
+        let cost=0;
+          rtype=document.getElementById("roomtype").value
+          day=parseInt(document.getElementById("days").value)
+        
+          if(day>0)
+          {
+          switch(rtype)
+          {
+            case "Standard":
+                           cost=day*1500;
+                           break;
+            case "Deluxe":
+                           cost=day*2500;
+                           break;
+            case "Suite":
+                            cost=day*4000;
+                            break;
+        
+          }
+           document.getElementById("cost").value=cost;
+        }
+        else
+            document.getElementById("result").innerHTML="<b>Invalid Stay Duration</b>"
+          
+    }  
+  </script>
+
+</body>
+</html>

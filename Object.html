@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+            // const person = {
+            // name: "John",
+            // age: 30,
+            // isStudent: false
+            // };
+            // console.log(person.name);
+            // console.log(person.age);
+            // console.log(person.isStudent);
+            // console.log("---------------------------------");
+
+            // console.log(person["name"]);
+            // console.log(person["age"]);
+            // console.log(person["isStudent"]);
+
+
+
+            // const car = new Object();
+            //  car.brand = "Toyota";
+            //  car.model = "Camry";
+            // console.log("-----------------------------------------");
+            // console.log(car.brand);
+            // console.log(car.model);
+            // console.log("-----------------------------------------");
+
+            // const user={
+            //     name:"Tom",
+            //     greet:()=>{ return " Hello "+ this.name}
+                
+            // }
+            // console.log(user.greet());
+    //         console.log("-----------------------------------------");
+
+           const person1={
+        name: "Kristin Nicolas",
+        email: "Roslyn_Kulas61@gmail.com",
+        postCode: "74363",
+        city: "Guaynabo",
+        country: "Czech Republic",
+        phoneNumber: "496-807-4041",
+        favouriteQuote: "Sequi molestiae beatae enim necessitatibus molestiae."
+    }
+            for (let key in person1)
+            {
+                console.log(key+":"+person1[key]);
+            }
+    //         console.log("____________________________________");
+            console.log(Object.keys(person1));
+            console.log(Object.values(person1));
+            console.log(Object.entries(person1));
+            // let v=Object.values(person1);
+            // for(let value in v)
+            //    console.log(v[value]);
+    </script>
+</body>
+</html>
